@@ -1,6 +1,6 @@
 [project]
 name = "busvertrektijden-api-v2"
-version = "2.2.1"
+version = "2.2.2"
 description = "busvertrektijden API v2"
 requires-python = ">=3.13"
 dependencies = [
