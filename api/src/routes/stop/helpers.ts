@@ -8,6 +8,12 @@ export const getSecondsSinceMidnight = () => {
   return oneHourAgo >= 0 ? oneHourAgo : 0;
 };
 
+// Converts HH:mm or HH:mm:ss to seconds since midnight
+export const timeToSeconds = (time: string): number => {
+  const [hours, minutes, seconds = 0] = time.split(":").map(Number);
+  return hours * 3600 + minutes * 60 + seconds;
+};
+
 export const getDateToday = () => {
   const now = new Date();
   const year = now.getFullYear();

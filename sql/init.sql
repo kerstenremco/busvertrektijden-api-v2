@@ -287,7 +287,7 @@ ORDER BY ST.DEPARTURE_SECONDS
 $$;
 
 -- Same as get_departures_by_stopname, but for any date (YYYYMMDD) instead of only today
-CREATE OR REPLACE FUNCTION get_departures_by_stopname_and_date(p_stopname TEXT, p_date TEXT)
+CREATE OR REPLACE FUNCTION get_departures_by_stopname_and_date(p_stopname TEXT, p_date TEXT, p_min_departure_seconds INT DEFAULT 0)
 RETURNS TABLE (
     stop_id TEXT,
     arrival_time TEXT,
@@ -365,5 +365,6 @@ JOIN BUS_ROUTES R
     ON R.ROUTE_ID = T.ROUTE_ID
 JOIN STOPS S
     ON S.STOP_ID = ST.STOP_ID
+WHERE ST.DEPARTURE_SECONDS >= p_min_departure_seconds
 ORDER BY ST.DEPARTURE_SECONDS
 $$;
