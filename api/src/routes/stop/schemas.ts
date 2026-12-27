@@ -8,6 +8,7 @@ const boolean = Type.Boolean();
 // Request schemas
 const StopByNameQuerySchema = Type.Object({
   date: Type.Optional(Type.String({ pattern: "^20[0-9]{6}$" })),
+  time: Type.Optional(Type.String({ pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$" })),
   filternumbers: Type.Optional(Type.String({ maxLength: 100, pattern: "^[a-zA-Z0-9]+(,[a-zA-Z0-9]+)*$" })),
   limit: Type.Optional(Type.Integer({ minimum: 1, maximum: 100 })),
 });
